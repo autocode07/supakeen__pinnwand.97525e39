@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<main class="paste-show{% if len(paste.files) > 1 %} multiple{% end %}">
+    <div class="paste-actions paste-meta">
+        <a class="new-paste" href="/">New paste</a>
+
+        <a class="handle-paste" href="/repaste/{{ paste.slug }}">Repaste</a>
+        <a class="handle-paste" href="/download-archive/{{ paste.slug }}">Download</a>
+
+        <button class="handle-paste" class="btn-link" id="toggle-word-wrap">Toggle word wrap</button>
+
+        {% if can_delete %}
+            <a class="handle-paste remove-now" href="/remove/{{ paste.removal }}">Remove now</a>
+        {% end %}
+    </div>
+    <div class="file-container">
+        <div class="files">
+            {% for file in paste.files %}
+            <div id="{{ file.slug }}" class="file-show lang-{{ file.lexer }} code{% if not linenos %} nolinenos{% end %} {% if len(paste.files) == 1 %}single{% end %}">
+                <div class="code">
+                    {% raw file.fmt %}
+                </div>
+                <textarea class="copy-area">{{ file.raw }}</textarea>
+                <div class="meta">
+                    Filename: {{ file.filename }}.
+                    Size: {{ file.pretty_size }}.
+                    View <a href="/raw/{{ file.slug }}">raw</a>, <button class="btn-link copy-button">copy</button>, <a href="/hex/{{ file.slug }}">hex</a>, or <a href="/download/{{ file.slug }}">download</a> this file.
+                    {% if handler.application.configuration.report_email %}
+                    <a href="mailto:{{ handler.application.configuration.report_email }}?subject=Pinnwand report (File ID: {{ file.slug }})">Report</a> this file.
+                    {% end %}
+                </div>
+            </div>
+            {% end %}
+        </div>
+        <!--
+        {% if len(paste.files) > 1 %}
+        <aside>
+            <ul>
+                {% for file in paste.files %}
+                <li><a href="#{{ file.slug }}">{{ file.filename }}</a></li>
+                {% end %}
+            </ul>
+        </aside>
+        {% end %}
+        -->
+    </div>
+        <div class="paste-meta">
+        {% if paste.exp_date %}
+            <p>This paste expires on <span>{{ paste.exp_date }}</span>.
+        {% else %}
+            <p>This paste <span>never</span> expires.
+        {% end %}
+
+            Pasted through <em>{{ paste.src }}</em>.
+            </p>
+    </div>
+</main>
+{% end %}
