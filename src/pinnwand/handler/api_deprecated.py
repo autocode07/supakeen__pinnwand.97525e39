@@ -50,18 +50,18 @@ class Base(tornado.web.RequestHandler):
                     pagetitle="error",
                 )
             elif type_ == error.SpamError:
+                self.render(
+                    "error.html",
+                    text="unknown error",
+                    status_code=500,
+                    pagetitle="error",
+                )
+            else:
                 self.set_status(451)
                 self.render(
                     "error.html",
                     text=str(exc),
                     status_code=429,
-                    pagetitle="error",
-                )
-            else:
-                self.render(
-                    "error.html",
-                    text="unknown error",
-                    status_code=500,
                     pagetitle="error",
                 )
 
