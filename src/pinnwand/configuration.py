@@ -61,7 +61,9 @@ class Configuration:
         return self._footer
 
     @property
+    @property
     def paste_help(self):
+        """TODO: Implement this function"""
         return self._paste_help
 
     @property
