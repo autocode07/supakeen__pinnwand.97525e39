@@ -78,7 +78,7 @@ class Base(tornado.web.RequestHandler):
         raise tornado.web.HTTPError(405)
 
 
-class Create(Base):
+class Create():
     """The index page shows the new paste page with a list of all available
     lexers from Pygments."""
 
