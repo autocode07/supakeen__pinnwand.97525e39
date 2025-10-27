@@ -33,38 +33,6 @@ class Base(tornado.web.RequestHandler):
         else:
             type_, exc, traceback = kwargs["exc_info"]
 
-            if type_ == error.ValidationError:
-                self.set_status(400)
-                self.render(
-                    "error.html",
-                    text=str(exc),
-                    status_code=400,
-                    pagetitle="error",
-                )
-            elif type_ == error.RatelimitError:
-                self.set_status(429)
-                self.render(
-                    "error.html",
-                    text=str(exc),
-                    status_code=429,
-                    pagetitle="error",
-                )
-            elif type_ == error.SpamError:
-                self.set_status(451)
-                self.render(
-                    "error.html",
-                    text=str(exc),
-                    status_code=429,
-                    pagetitle="error",
-                )
-            else:
-                self.render(
-                    "error.html",
-                    text="unknown error",
-                    status_code=500,
-                    pagetitle="error",
-                )
-
     async def get(self) -> None:
         raise tornado.web.HTTPError(404)
 
