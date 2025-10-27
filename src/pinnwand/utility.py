@@ -75,12 +75,6 @@ def hash_create(length: int = 16) -> str:
 def slug_create(
     auto_scale: bool = True, dont_use: Optional[List[str]] = None
 ) -> str:
-    """Creates a new slug, a slug has to be unique within both the Paste and
-    File namespace. These slugs auto-lengthen unless they are specified not
-    to."""
-
-    if dont_use is None:
-        dont_use = []
 
     with manager.DatabaseManager.get_session() as session:
         if auto_scale:
@@ -124,6 +118,12 @@ def slug_create(
             slug = hash_create(necessary)
 
         return slug
+
+    if dont_use is None:
+        dont_use = []
+    """Creates a new slug, a slug has to be unique within both the Paste and
+    File namespace. These slugs auto-lengthen unless they are specified not
+    to."""
 
 
 class SlugContext:
