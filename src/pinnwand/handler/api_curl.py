@@ -17,18 +17,6 @@ class Create(tornado.web.RequestHandler):
     def get(self) -> None:
         raise tornado.web.HTTPError(400)
 
-    def write_error(self, status_code: int, **kwargs: Any) -> None:
-        type_, exc, traceback = kwargs["exc_info"]
-
-        if type_ == error.ValidationError:
-            self.set_status(400)
-            self.write(str(exc))
-        elif type_ == error.RatelimitError:
-            self.set_status(429)
-            self.write("Enhance your calm, you have exceeded the ratelimit.")
-        else:
-            super().write_error(status_code, **kwargs)
-
     @defensive.ratelimit(area="create")
     def post(self) -> None:
         configuration: Configuration = ConfigurationProvider.get_config()
