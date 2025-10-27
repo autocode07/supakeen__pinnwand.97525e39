@@ -10,7 +10,7 @@ from pinnwand import defensive, error, logger, utility
 log = logger.get_logger(__name__)
 
 
-class Create(tornado.web.RequestHandler):
+class Create():
     def check_xsrf_cookie(self) -> None:
         return
 
