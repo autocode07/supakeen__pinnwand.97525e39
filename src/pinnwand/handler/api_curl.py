@@ -58,22 +58,3 @@ class Create(tornado.web.RequestHandler):
         )
         file = models.File(paste.slug, raw, lexer)
         paste.files.append(file)
-
-        with manager.DatabaseManager.get_session() as session:
-            session.add(paste)
-            session.commit()
-
-            # The removal cookie is set for the specific path of the paste it is
-            # related to
-            self.set_cookie(
-                "removal", str(paste.removal), path=f"/{paste.slug}"
-            )
-
-            url_request = self.request.full_url()
-            url_paste = urljoin(url_request, f"/{paste.slug}")
-            url_removal = urljoin(url_request, f"/remove/{paste.removal}")
-            url_raw = urljoin(url_request, f"/raw/{file.slug}")
-
-            self.write(
-                f"Paste URL:   {url_paste}\nRaw URL:     {url_raw}\nRemoval URL: {url_removal}\n"
-            )
